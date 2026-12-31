@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, Eve!</title>
+    <style>
+        :root {
+            --bg-color: #0f051d;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-color: #ffd1dc;
+            --accent: #ff69b4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: floatUp 8s infinite linear;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            width: 90%;
+            padding: 2.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 154, 158, 0.4);
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: #fff;
+            font-weight: 300;
+        }
+
+        /* Photo Gallery / Blend */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.5);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.4s ease;
+            /* Blended effect */
+            filter: contrast(105%) brightness(95%) saturate(110%);
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(15, 5, 29, 0.6), transparent);
+        }
+
+        .footer-note {
+            font-style: italic;
+            color: #fecfef;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <h1>Happy New Year, Eve Kageni!</h1>
+        
+        <p class="message">
+            As another year begins, I want you to know how much brighter my world is with you in it. 
+            Here is to another 365 days of shared laughter, unforgettable memories, and growing closer together. 
+            May this new year bring you endless joy, peace, and every dream your heart desires.
+        </p>
+
+        <div class="gallery">
+            <!-- Replace these image sources with your actual photo filenames in your GitHub repo -->
+            <div class="photo-frame">
+                <img src="photo1.jpg" alt="Memory 1">
+            </div>
+            <div class="photo-frame">
+                <img src="photo2.jpg" alt="Memory 2">
+            </div>
+            <div class="photo-frame">
+                <img src="photo3.jpg" alt="Memory 3">
+            </div>
+        </div>
+
+        <p class="footer-note">To a prosperous and beautiful new year together. ❤️</p>
+        
+        <button class="btn" onclick="triggerSparkle()">Send Love</button>
+    </div>
+
+    <script>
+        // Generate floating background particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            createParticle();
+        }
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            
+            // Randomize position, size, and animation duration
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.width = Math.random() * 8 + 3 + 'px';
+            p.style.height = p.style.width;
+            p.style.animationDuration = Math.random() * 5 + 5 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            
+            // Random colors between pinks and golds
+            const colors = ['#ff69b4', '#ffd1dc', '#ffb6c1', '#dda0dd', '#fff'];
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+            particlesContainer.appendChild(p);
+        }
+
+        function triggerSparkle() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createBurstParticle, i * 50);
+            }
+        }
+
+        function createBurstParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = '50%';
+            p.style.top = '80%';
+            p.style.width = '10px';
+            p.style.height = '10px';
+            p.style.background = '#ffd700';
+            
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.random() * 200 + 50;
+            const destX = Math.cos(angle) * dist;
+            const destY = Math.sin(angle) * dist;
+
+            p.animate([
+                { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                { transform: `translate(${destX}px, ${destY}px) scale(0)`, opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            });
+
+            particlesContainer.appendChild(p);
+            setTimeout(() => p.remove(), 1000);
+        }
+    </script>
+</body>
+</html>
